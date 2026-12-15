@@ -11,17 +11,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - run: npm run check:arch
+      - run: npm run check:secrets
+      - run: npm run test:unit
+      - run: npm run test:component
+      - run: npm run test:live
+      - run: npm run test:e2e
       - run: npm run build
       - run: |
-          npm run preview -- --port 4399 --strictPort &
+          npm run preview -- --port 4318 --strictPort &
           sleep 3
-          curl -sf http://localhost:4399/ | grep -q 'id="app"'
+          curl -sf http://localhost:4318/ | grep -q 'id="app"'
           kill %1
-      - run: npm run mutation
-      - run: bash scripts/check_secrets.sh
+      - run: SECRETS_FILE=tests/fixtures/secrets.env npm run check:public-env
+      - run: npm run mutation:unit
+      - run: npm run mutation:e2e

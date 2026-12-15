@@ -21,13 +21,20 @@ body {
   padding: 2rem 1rem;
 }
 
+label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
 h1,
 h2 {
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
   background: var(--panel);

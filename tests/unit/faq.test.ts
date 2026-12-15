@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterFaq, installCommand, nextExpanded } from "../src/core.js";
+import { filterFaq, installCommand, nextExpanded } from "../../src/core/faq.ts";
 
 const items = [
   { question: "How do I start?", answer: "Run npm run dev." },
@@ -40,5 +40,11 @@ describe("UC-VITE-01 core", () => {
 describe("UC-VITE-N1 core negatives", () => {
   it("rejects a blank prefix", () => {
     expect(() => installCommand("   ")).toThrow(RangeError);
+  });
+});
+
+describe("UC-VITE-N1 core contracts", () => {
+  it("pins the blank-prefix error message", () => {
+    expect(() => installCommand("  ")).toThrow("prefix must not be empty or blank");
   });
 });

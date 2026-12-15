@@ -1,0 +1,4 @@
+{
+  "app/api": { "data": { "data": { "TOKEN": "example-vault-token-not-real" }, "metadata": { "version": 1 } } },
+  "ops/admin": { "data": { "data": { "ROOT": "example-root-not-real" }, "metadata": { "version": 1 } } }
+}

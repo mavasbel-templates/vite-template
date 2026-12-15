@@ -6,16 +6,24 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit",
-    "lint": "oxlint src tests vite.config.ts",
-    "test": "vitest run --coverage",
-    "mutation": "stryker run"
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "lint": "oxlint src tests scripts vite.config.ts vitest.tier.ts vitest.unit.config.ts vitest.component.config.ts vitest.live.config.ts vitest.e2e.config.ts",
+    "test:unit": "vitest run -c vitest.unit.config.ts --coverage",
+    "test:component": "vitest run -c vitest.component.config.ts",
+    "test:live": "vitest run -c vitest.live.config.ts",
+    "test:e2e": "vitest run -c vitest.e2e.config.ts --coverage",
+    "test": "npm run test:unit && npm run test:component && npm run test:live && npm run test:e2e",
+    "mutation:unit": "node scripts/mutation.mjs stryker.unit.config.json",
+    "mutation:e2e": "node scripts/mutation.mjs stryker.e2e.config.json",
+    "check:public-env": "node scripts/check-public-env.ts",
+    "check:arch": "node scripts/check-arch.mjs",
+    "check:secrets": "bash scripts/check_secrets.sh"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",

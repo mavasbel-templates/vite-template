@@ -1,59 +1,59 @@
 /**
- * vite-adapter: DOM presentation behind the core logic.
- * Accessibility: h1 then h2, labelled search, visible focus ring, aria-expanded.
+ * DOM inbound adapter. Accessibility: h1 then h2, labelled language switch and
+ * search, `<html lang>` follows the selected language, language names shown as
+ * text (no flags), visible focus ring, aria-expanded, status live region.
+ * Every user-facing string goes through LocalePort.
  */
 
-import type { FaqItem } from "./core.js";
-import { filterFaq, installCommand } from "./core.js";
+import type { FaqItem } from "./core/faq.ts";
+import { filterFaq, installCommand, nextExpanded } from "./core/faq.ts";
+import type { ContentSourcePort } from "./ports/contentSourcePort.ts";
+import type { LocalePort } from "./ports/localePort.ts";
 
-const FAQ: readonly FaqItem[] = [
-  {
-    question: "How do I start the dev server?",
-    answer: "Run npm run dev and open the printed URL.",
-  },
-  {
-    question: "How do I run the gates?",
-    answer: "Run npm run typecheck, npm run lint, and npm test.",
-  },
-  {
-    question: "How do I build for production?",
-    answer: "Run npm run build, then npm run preview to serve dist/.",
-  },
-];
-
-function element<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className !== undefined) {
-    node.className = className;
-  }
-  return node;
+export interface MountPorts {
+  readonly locale: LocalePort;
+  readonly content: ContentSourcePort;
 }
 
-export function mount(root: HTMLElement): void {
+export async function mount(root: HTMLElement, ports: MountPorts): Promise<void> {
+  const { locale, content } = ports;
+  const doc = root.ownerDocument;
+  const t = locale.translate.bind(locale);
+  const element = <K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className = "",
+  ): HTMLElementTagNameMap[K] => {
+    const node = doc.createElement(tag);
+    node.className = className;
+    return node;
+  };
+
   const main = element("main", "page");
   const heading = element("h1");
-  heading.textContent = "Vite Template";
-  main.append(heading);
 
-  const label = element("label");
-  label.htmlFor = "faq-search";
-  label.textContent = "Search the FAQ";
+  const languageLabel = element("label");
+  languageLabel.htmlFor = "lang-select";
+  const language = element("select");
+  language.id = "lang-select";
+  const options = locale.tags().map((tag) => {
+    const option = element("option");
+    option.value = tag;
+    option.lang = tag;
+    return option;
+  });
+  language.append(...options);
+
+  const searchLabel = element("label");
+  searchLabel.htmlFor = "faq-search";
   const search = element("input");
   search.id = "faq-search";
   search.type = "search";
   search.autocomplete = "off";
-  main.append(label, search);
 
   const list = element("ul", "faq");
   list.id = "faq-list";
-  main.append(list);
-
   const status = element("p", "status");
   status.setAttribute("role", "status");
-  main.append(status);
 
   const install = element("pre");
   const code = element("code");
@@ -62,22 +62,26 @@ export function mount(root: HTMLElement): void {
   install.append(code);
   const copy = element("button");
   copy.type = "button";
-  copy.textContent = "Copy install command";
   copy.addEventListener("click", () => {
     if (navigator.clipboard === undefined) {
-      copy.textContent = "Copy unavailable";
+      copy.textContent = t("copy.unavailable");
       return;
     }
     void navigator.clipboard.writeText(installText);
-    copy.textContent = "Copied";
+    copy.textContent = t("copy.done");
   });
-  main.append(install, copy);
 
-  const render = (items: readonly FaqItem[]): void => {
+  main.append(heading, languageLabel, language, searchLabel, search, list, status, install, copy);
+
+  let items: readonly FaqItem[];
+  const count = (value: number): string => new Intl.NumberFormat(locale.current()).format(value);
+
+  const renderList = (): void => {
+    const shown = filterFaq(items, search.value);
     list.replaceChildren();
     status.textContent =
-      items.length === 0 ? "No matching questions." : `${items.length} questions`;
-    for (const item of items) {
+      shown.length === 0 ? t("status.empty") : t("status.count", { count: count(shown.length) });
+    for (const item of shown) {
       const row = element("li");
       const question = element("h2");
       const toggle = element("button");
@@ -88,8 +92,7 @@ export function mount(root: HTMLElement): void {
       answer.textContent = item.answer;
       answer.hidden = true;
       toggle.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        const next = !expanded;
+        const next = nextExpanded(toggle.getAttribute("aria-expanded") === "true");
         toggle.setAttribute("aria-expanded", String(next));
         answer.hidden = !next;
       });
@@ -99,12 +102,42 @@ export function mount(root: HTMLElement): void {
     }
   };
 
-  search.addEventListener("input", () => {
-    render(filterFaq(FAQ, search.value));
+  const applyText = (): void => {
+    const current = locale.current();
+    doc.documentElement.lang = current;
+    doc.title = t("app.title");
+    heading.textContent = t("app.title");
+    languageLabel.textContent = t("lang.label");
+    for (const option of options) {
+      option.textContent = t(`lang.${option.value}`);
+      option.selected = option.value === current;
+    }
+    searchLabel.textContent = t("search.label");
+    copy.textContent = t("copy.label");
+  };
+
+  const load = async (): Promise<void> => {
+    list.replaceChildren();
+    search.disabled = true;
+    status.textContent = t("status.loading");
+    const result = await content.load();
+    if (result.ok) {
+      items = result.items;
+      search.disabled = false;
+      renderList();
+      return;
+    }
+    status.textContent = t(`content.error.${result.kind}`);
+  };
+
+  search.addEventListener("input", renderList);
+  language.addEventListener("change", () => {
+    locale.select(language.value);
+    applyText();
+    void load();
   });
 
-  render(FAQ);
+  applyText();
   root.replaceChildren(main);
+  await load();
 }
-
-export { FAQ };

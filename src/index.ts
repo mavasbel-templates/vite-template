@@ -1,12 +1,8 @@
 /**
- * vite-composition: mount once the document is ready.
+ * Browser entry: styles, then the composition root.
  */
 
 import "./style.css";
-import { mount } from "./mount.js";
+import { start } from "./composition.ts";
 
-const app = document.querySelector<HTMLElement>("#app");
-if (app === null) {
-  throw new Error("missing #app mount point");
-}
-mount(app);
+await start(document);
