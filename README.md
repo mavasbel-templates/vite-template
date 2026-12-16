@@ -92,8 +92,8 @@ copy of the project under the OS temp directory, so nothing is left in the proje
 The e2e build/preview smoke builds into its own temp directory and previews on an
 OS-assigned free port; port 4318 is only for the manual and CI preview.
 
-Pinned: Vite `8.4.2`, TypeScript `7.0.2`, Vitest `5.1.2`, Stryker `10.1.1`.
-Node: tested only with `26.13.1` (`.nvmrc`, used by CI). `engines` states the
+Pinned: Vite `8.4.3`, TypeScript `7.0.2`, Vitest `5.1.2`, Stryker `10.1.1`.
+Node: tested only with `26.15.0` (`.nvmrc`, used by CI). `engines` states the
 minimum this template relies on, untested: `^22.18.0 || ^24.0.0 || >=26.0.0`:
 the Node-side check runs a `.ts` file with no flag, and type stripping is enabled
 by default since Node v23.6.0 / v22.18.0

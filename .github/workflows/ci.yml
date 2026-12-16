@@ -6,10 +6,10 @@ on:
 
 jobs:
   gates:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       - run: |
           npm run preview -- --port 4318 --strictPort &
-          sleep 3
+          for i in $(seq 1 30); do curl -sf http://localhost:4318/ >/dev/null && break; sleep 0.5; done
           curl -sf http://localhost:4318/ | grep -q 'id="app"'
           kill %1
       - run: SECRETS_FILE=tests/fixtures/secrets.env npm run check:public-env
