@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Runs one Stryker tier in a disposable copy of the project under the OS temp
-// directory, so in-place mutation (Stryker's backups and setup files, builds made
-// by the e2e smokes) leaves nothing in the project.
-// Usage: node scripts/mutation.mjs stryker.unit.config.json|stryker.e2e.config.json
+// Runs the Stryker mutation gate (unit and component tests kill mutants) in a
+// disposable copy of the project under the OS temp directory, so in-place
+// mutation (Stryker's backups and setup files) leaves nothing in the project.
+// Usage: node scripts/mutation.mjs stryker.config.json
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,8 +11,8 @@ import { join, relative, resolve, sep } from "node:path";
 const SKIP = new Set([".git", "node_modules", "dist", "coverage", "reports", ".stryker-tmp"]);
 const root = resolve(import.meta.dirname, "..");
 const config = process.argv[2];
-if (config === undefined) {
-  console.error("usage: node scripts/mutation.mjs <stryker config>");
+if (config !== "stryker.config.json") {
+  console.error("usage: node scripts/mutation.mjs stryker.config.json");
   process.exit(2);
 }
 

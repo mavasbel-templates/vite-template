@@ -66,7 +66,7 @@ One command per test tier:
 npm run test:unit        # tests/unit, 100 % lines/branches/functions/statements over core+ports+adapters+inbound adapters
 npm run test:component   # tests/component, fakes at the ports
 npm run test:live        # tests/live, local node:http server and real files
-npm run test:e2e         # tests/e2e, real composition roots + build/preview/subprocess smokes, 100 % over src/
+npm run test:e2e         # tests/e2e, real composition roots + build/preview/subprocess smokes, 100 % over src/**/*.ts (composition.ts, index.ts, publicEnvComposition.ts included)
 ```
 
 All gates:
@@ -75,8 +75,7 @@ All gates:
 npm run typecheck        # app + node tsconfigs
 npm run lint             # oxlint
 npm run test:unit && npm run test:component && npm run test:live && npm run test:e2e
-npm run mutation:unit    # Stryker, unit tier alone, break 100
-npm run mutation:e2e     # Stryker, e2e tier alone (all e2e tests, smokes included), break 100
+npm run mutation         # Stryker, unit+component together kill mutants, break 100
 npm run build
 npm run preview          # http://localhost:4318
 SECRETS_FILE=tests/fixtures/secrets.env npm run check:public-env
@@ -84,10 +83,17 @@ npm run check:arch
 npm run check:secrets
 ```
 
+Mutation boundary: `npm run mutation` mutates `src/core/**`, `src/adapters/**`,
+`src/mount.ts` and `src/publicEnvCli.ts`; its tests are `tests/unit` and
+`tests/component` together (`vitest.mutation.config.ts`), with a 100 % score
+threshold. E2e coverage is 100 % lines/branches/functions/statements over
+`src/**/*.ts` (including `src/composition.ts`, `src/index.ts` and
+`src/publicEnvComposition.ts`); e2e mutation is not run.
+
 Scenario IDs in test titles: `UC-VITE-01`/`-N1`, `UC-VITE-I18N-01`/`-N1`,
 `UC-VITE-CONTENT-01`/`-N1`, `UC-VITE-SECRETS-01`/`-N1`.
 
-Both mutation commands run `scripts/mutation.mjs`: Stryker mutates a disposable
+`npm run mutation` runs `scripts/mutation.mjs`: Stryker mutates a disposable
 copy of the project under the OS temp directory, so nothing is left in the project.
 The e2e build/preview smoke builds into its own temp directory and previews on an
 OS-assigned free port; port 4318 is only for the manual and CI preview.

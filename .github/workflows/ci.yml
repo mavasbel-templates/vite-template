@@ -29,5 +29,4 @@ jobs:
           curl -sf http://localhost:4318/ | grep -q 'id="app"'
           kill %1
       - run: SECRETS_FILE=tests/fixtures/secrets.env npm run check:public-env
-      - run: npm run mutation:unit
-      - run: npm run mutation:e2e
+      - run: npm run mutation

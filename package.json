@@ -19,8 +19,7 @@
     "test:live": "vitest run -c vitest.live.config.ts",
     "test:e2e": "vitest run -c vitest.e2e.config.ts --coverage",
     "test": "npm run test:unit && npm run test:component && npm run test:live && npm run test:e2e",
-    "mutation:unit": "node scripts/mutation.mjs stryker.unit.config.json",
-    "mutation:e2e": "node scripts/mutation.mjs stryker.e2e.config.json",
+    "mutation": "node scripts/mutation.mjs stryker.config.json",
     "check:public-env": "node scripts/check-public-env.ts",
     "check:arch": "node scripts/check-arch.mjs",
     "check:secrets": "bash scripts/check_secrets.sh"
