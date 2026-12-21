@@ -22,7 +22,8 @@
     "mutation": "node scripts/mutation.mjs stryker.config.json",
     "check:public-env": "node scripts/check-public-env.ts",
     "check:arch": "node scripts/check-arch.mjs",
-    "check:secrets": "bash scripts/check_secrets.sh"
+    "check:secrets": "bash scripts/check_secrets.sh",
+    "check:readme": "node scripts/check-readme.mjs"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",

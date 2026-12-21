@@ -18,6 +18,7 @@ jobs:
       - run: npm run lint
       - run: npm run check:arch
       - run: npm run check:secrets
+      - run: npm run check:readme
       - run: npm run test:unit
       - run: npm run test:component
       - run: npm run test:live
