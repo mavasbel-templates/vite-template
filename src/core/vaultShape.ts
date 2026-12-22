@@ -3,7 +3,7 @@
  * `{"<path>": {"data": {"data": {"<key>": "<value>"}, "metadata": {...}}}}`.
  */
 
-import { AppError, isRecord } from "./errors.ts";
+import { AppError, isRecord } from "@/core/errors.ts";
 
 export type VaultData = ReadonlyMap<string, ReadonlyMap<string, string>>;
 

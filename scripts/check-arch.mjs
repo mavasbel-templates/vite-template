@@ -23,7 +23,13 @@ const imports = new Map(
   sources.map((file) => {
     const text = readFileSync(join(ROOT, file), "utf8");
     const specs = [...text.matchAll(IMPORT)].map((match) => match[1] ?? match[2]);
-    return [file, specs.map((spec) => (spec.startsWith(".") ? relative(ROOT, resolve(ROOT, dirname(file), spec)) : spec))];
+    return [file, specs.map((spec) => {
+      if (spec.startsWith("@/")) {
+        const rest = spec.slice(2);
+        return rest.startsWith("locales/") ? rest : `src/${rest}`;
+      }
+      return spec.startsWith(".") ? relative(ROOT, resolve(ROOT, dirname(file), spec)) : spec;
+    })];
   }),
 );
 
@@ -39,6 +45,13 @@ for (const [file, targets] of imports) {
     }
     if (file.startsWith("src/adapters/") && local && !/^src\/(core|ports)\//.test(target)) {
       violations.push(`${file}: adapter imports ${target} (adapters may import core and ports only)`);
+    }
+  }
+  if (file.startsWith("src/")) {
+    const text = readFileSync(join(ROOT, file), "utf8");
+    const rawSpecs = [...text.matchAll(IMPORT)].map((match) => match[1] ?? match[2]);
+    if (rawSpecs.some((spec) => spec.startsWith("."))) {
+      violations.push(`${file}: relative import forbidden; use @/ aliases`);
     }
   }
   const text = readFileSync(join(ROOT, file), "utf8");

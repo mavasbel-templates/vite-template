@@ -3,9 +3,9 @@
  * a body that is not a valid FAQ list is `bad-input`.
  */
 
-import type { ContentResult } from "../core/content.ts";
-import { MALFORMED, UNAVAILABLE, parseFaq } from "../core/content.ts";
-import type { ContentSourcePort } from "../ports/contentSourcePort.ts";
+import type { ContentResult } from "@/core/content.ts";
+import { MALFORMED, UNAVAILABLE, parseFaq } from "@/core/content.ts";
+import type { ContentSourcePort } from "@/ports/contentSourcePort.ts";
 
 export type FetchFunction = (url: string) => Promise<Response>;
 

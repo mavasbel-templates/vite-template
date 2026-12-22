@@ -55,7 +55,7 @@ async function waitForHtml(url: string): Promise<string> {
 }
 
 function check(args: readonly string[], env: Record<string, string>) {
-  const result = spawnSync(process.execPath, [join(ROOT, "scripts/check-public-env.ts"), ...args], {
+  const result = spawnSync(process.execPath, ["--import", join(ROOT, "scripts/alias-hooks.mjs"), join(ROOT, "scripts/check-public-env.ts"), ...args], {
     cwd: ROOT,
     env: { PATH: String(process.env.PATH), ...env },
     encoding: "utf8",

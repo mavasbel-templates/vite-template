@@ -1,4 +1,4 @@
-import type { Secret } from "../core/secret.ts";
+import type { Secret } from "@/core/secret.ts";
 
 /** Node-side only: secrets never ship to the browser. */
 export interface SecretsPort {

@@ -3,8 +3,8 @@
  * Chain: exact tag, then base language, then DEFAULT_TAG.
  */
 
-import { AppError, isRecord } from "./errors.ts";
-import type { Vars } from "./errors.ts";
+import { AppError, isRecord } from "@/core/errors.ts";
+import type { Vars } from "@/core/errors.ts";
 
 export type Bundle = Readonly<Record<string, string>>;
 export type Catalog = Readonly<Record<string, Bundle>>;

@@ -2,9 +2,9 @@
  * BuildOutputPort over the `vite build` output directory.
  */
 
-import { AppError } from "../core/errors.ts";
-import type { BuildFile } from "../core/leaks.ts";
-import type { BuildOutputPort } from "../ports/buildOutputPort.ts";
+import { AppError } from "@/core/errors.ts";
+import type { BuildFile } from "@/core/leaks.ts";
+import type { BuildOutputPort } from "@/ports/buildOutputPort.ts";
 
 export type ListFiles = (directory: string) => readonly string[];
 export type ReadText = (path: string) => string;

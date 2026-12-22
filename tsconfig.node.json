@@ -12,7 +12,11 @@
     "erasableSyntaxOnly": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@/locales/*": ["./locales/*"],
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["scripts/*.ts", "vite.config.ts", "vitest.*.ts"]
+  "include": ["scripts/*.ts", "vite.config.ts", "vitest.*.ts", "alias.ts"]
 }

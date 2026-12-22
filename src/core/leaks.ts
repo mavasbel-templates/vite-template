@@ -3,7 +3,7 @@
  * `VITE_` variable or the build output. Findings carry names and paths only.
  */
 
-import type { Message } from "./errors.ts";
+import type { Message } from "@/core/errors.ts";
 
 export const PUBLIC_PREFIX = "VITE_";
 

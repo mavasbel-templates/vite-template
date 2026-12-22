@@ -5,10 +5,10 @@
  * Every user-facing string goes through LocalePort.
  */
 
-import type { FaqItem } from "./core/faq.ts";
-import { filterFaq, installCommand, nextExpanded } from "./core/faq.ts";
-import type { ContentSourcePort } from "./ports/contentSourcePort.ts";
-import type { LocalePort } from "./ports/localePort.ts";
+import type { FaqItem } from "@/core/faq.ts";
+import { filterFaq, installCommand, nextExpanded } from "@/core/faq.ts";
+import type { ContentSourcePort } from "@/ports/contentSourcePort.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
 
 export interface MountPorts {
   readonly locale: LocalePort;

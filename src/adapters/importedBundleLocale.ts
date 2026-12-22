@@ -4,10 +4,10 @@
  * returns them. The browser equivalent of a locale directory.
  */
 
-import type { Vars } from "../core/errors.ts";
-import type { Catalog } from "../core/locale.ts";
-import { DEFAULT_TAG, interpolate, lookup, negotiate, parseBundle, selectable } from "../core/locale.ts";
-import type { LocalePort } from "../ports/localePort.ts";
+import type { Vars } from "@/core/errors.ts";
+import type { Catalog } from "@/core/locale.ts";
+import { DEFAULT_TAG, interpolate, lookup, negotiate, parseBundle, selectable } from "@/core/locale.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
 
 export class ImportedBundleLocale implements LocalePort {
   readonly #catalog: Catalog;

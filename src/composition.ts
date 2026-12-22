@@ -3,12 +3,12 @@
  * `import.meta.env`. VITE_CONTENT_URL set: FAQ from that URL; else built-in FAQ.
  */
 
-import { BundledContentSource } from "./adapters/bundledContentSource.ts";
-import type { FetchFunction } from "./adapters/fetchContentSource.ts";
-import { FetchContentSource } from "./adapters/fetchContentSource.ts";
-import { ImportedBundleLocale } from "./adapters/importedBundleLocale.ts";
-import type { MountPorts } from "./mount.ts";
-import { mount } from "./mount.ts";
+import { BundledContentSource } from "@/adapters/bundledContentSource.ts";
+import type { FetchFunction } from "@/adapters/fetchContentSource.ts";
+import { FetchContentSource } from "@/adapters/fetchContentSource.ts";
+import { ImportedBundleLocale } from "@/adapters/importedBundleLocale.ts";
+import type { MountPorts } from "@/mount.ts";
+import { mount } from "@/mount.ts";
 
 export interface AppConfig {
   readonly bundles: Readonly<Record<string, unknown>>;

@@ -2,9 +2,9 @@
  * ContentSourcePort over the built-in FAQ, translated through LocalePort.
  */
 
-import type { ContentResult } from "../core/content.ts";
-import type { ContentSourcePort } from "../ports/contentSourcePort.ts";
-import type { LocalePort } from "../ports/localePort.ts";
+import type { ContentResult } from "@/core/content.ts";
+import type { ContentSourcePort } from "@/ports/contentSourcePort.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
 
 const FAQ_IDS = ["dev", "gates", "build"] as const;
 

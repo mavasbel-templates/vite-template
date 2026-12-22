@@ -10,17 +10,17 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import en from "../locales/en.json" with { type: "json" };
-import es from "../locales/es.json" with { type: "json" };
-import { DistDirectory } from "./adapters/distDirectory.ts";
-import { EnvFileSecrets } from "./adapters/envFileSecrets.ts";
-import { MemoryLocale } from "./adapters/memoryLocale.ts";
-import { VaultShapeSecrets } from "./adapters/vaultShapeSecrets.ts";
-import { AppError } from "./core/errors.ts";
-import { publicVariables } from "./core/leaks.ts";
-import type { Io } from "./publicEnvCli.ts";
-import { runCli, splitLanguage } from "./publicEnvCli.ts";
-import type { SecretsPort } from "./ports/secretsPort.ts";
+import en from "@/locales/en.json" with { type: "json" };
+import es from "@/locales/es.json" with { type: "json" };
+import { DistDirectory } from "@/adapters/distDirectory.ts";
+import { EnvFileSecrets } from "@/adapters/envFileSecrets.ts";
+import { MemoryLocale } from "@/adapters/memoryLocale.ts";
+import { VaultShapeSecrets } from "@/adapters/vaultShapeSecrets.ts";
+import { AppError } from "@/core/errors.ts";
+import { publicVariables } from "@/core/leaks.ts";
+import type { Io } from "@/publicEnvCli.ts";
+import { runCli, splitLanguage } from "@/publicEnvCli.ts";
+import type { SecretsPort } from "@/ports/secretsPort.ts";
 
 type Env = Readonly<Record<string, string | undefined>>;
 

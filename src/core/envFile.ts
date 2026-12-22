@@ -4,7 +4,7 @@
  * Errors carry the line number only, never the value.
  */
 
-import { AppError } from "./errors.ts";
+import { AppError } from "@/core/errors.ts";
 
 const KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
 

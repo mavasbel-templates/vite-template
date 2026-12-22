@@ -4,11 +4,11 @@
  * writes one audit line (never the value).
  */
 
-import { AppError } from "../core/errors.ts";
-import { Secret } from "../core/secret.ts";
-import type { VaultData } from "../core/vaultShape.ts";
-import { parseVaultShape, splitVaultName } from "../core/vaultShape.ts";
-import type { SecretsPort } from "../ports/secretsPort.ts";
+import { AppError } from "@/core/errors.ts";
+import { Secret } from "@/core/secret.ts";
+import type { VaultData } from "@/core/vaultShape.ts";
+import { parseVaultShape, splitVaultName } from "@/core/vaultShape.ts";
+import type { SecretsPort } from "@/ports/secretsPort.ts";
 
 export type ReadText = (path: string) => string;
 export type AuditSink = (line: string) => void;

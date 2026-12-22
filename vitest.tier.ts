@@ -1,5 +1,6 @@
 import { coverageConfigDefaults, defineConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
+import { SRC_ALIAS } from "./alias.ts";
 
 export const UNIT_SCOPE = [
   "src/core/**/*.ts",
@@ -13,6 +14,7 @@ export const WHOLE_SCOPE = ["src/**/*.ts"];
 /** One Vitest config per test tier; `coverage` = files that must reach 100 %. */
 export function tierConfig(include: string[], coverage: string[]): ViteUserConfig {
   return defineConfig({
+    resolve: { alias: SRC_ALIAS },
     test: {
       environment: "jsdom",
       include,

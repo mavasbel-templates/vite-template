@@ -6,12 +6,12 @@
  * Errors map to exit codes through AppError; output never holds a secret value.
  */
 
-import { AppError } from "./core/errors.ts";
-import type { NamedValue } from "./core/leaks.ts";
-import { findLeaks } from "./core/leaks.ts";
-import type { BuildOutputPort } from "./ports/buildOutputPort.ts";
-import type { LocalePort } from "./ports/localePort.ts";
-import type { SecretsPort } from "./ports/secretsPort.ts";
+import { AppError } from "@/core/errors.ts";
+import type { NamedValue } from "@/core/leaks.ts";
+import { findLeaks } from "@/core/leaks.ts";
+import type { BuildOutputPort } from "@/ports/buildOutputPort.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
+import type { SecretsPort } from "@/ports/secretsPort.ts";
 
 export interface Io {
   out(line: string): void;

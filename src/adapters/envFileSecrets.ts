@@ -2,10 +2,10 @@
  * SecretsPort over a `KEY=VALUE` file. Missing file or key is `missing`.
  */
 
-import { AppError } from "../core/errors.ts";
-import { parseEnvFile } from "../core/envFile.ts";
-import { Secret } from "../core/secret.ts";
-import type { SecretsPort } from "../ports/secretsPort.ts";
+import { AppError } from "@/core/errors.ts";
+import { parseEnvFile } from "@/core/envFile.ts";
+import { Secret } from "@/core/secret.ts";
+import type { SecretsPort } from "@/ports/secretsPort.ts";
 
 export type ReadText = (path: string) => string;
 

@@ -2,8 +2,8 @@
  * FAQ content validation (pure). Malformed data is `bad-input`.
  */
 
-import type { ErrorKind } from "./errors.ts";
-import type { FaqItem } from "./faq.ts";
+import type { ErrorKind } from "@/core/errors.ts";
+import type { FaqItem } from "@/core/faq.ts";
 
 export type ContentResult =
   | { readonly ok: true; readonly items: readonly FaqItem[] }

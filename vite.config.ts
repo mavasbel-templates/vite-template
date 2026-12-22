@@ -1,6 +1,8 @@
 import { defineConfig } from "vite";
+import { SRC_ALIAS } from "./alias.ts";
 
 export default defineConfig({
+  resolve: { alias: SRC_ALIAS },
   // Oxc handles TS/JSX transforms in Vite 8.
   oxc: {
     jsx: { runtime: "automatic" },

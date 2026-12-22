@@ -1,4 +1,4 @@
-import type { Vars } from "../core/errors.ts";
+import type { Vars } from "@/core/errors.ts";
 
 /** i18n: every user-facing string goes through this port. */
 export interface LocalePort {
