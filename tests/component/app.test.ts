@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { mount } from "../../src/mount.ts";
-import { fakeContent, fakeLocale } from "./fakes.ts";
+import { mount } from "@/mount.ts";
+import { fakeContent, fakeLocale } from "@tests/component/fakes.ts";
 
 const ITEMS = [
   { question: "Alpha?", answer: "One." },

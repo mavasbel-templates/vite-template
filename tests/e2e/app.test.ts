@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { composeApp, start } from "../../src/composition.ts";
-import { AppError } from "../../src/core/errors.ts";
-import { installCommand } from "../../src/core/faq.ts";
-import type { LocalePort } from "../../src/ports/localePort.ts";
-import { NEGOTIATION_CASES, TAGS } from "../support/parsers.ts";
-import { CONTENT_URL, EN_FAQ, uiScenarios } from "../support/ui.ts";
+import { composeApp, start } from "@/composition.ts";
+import { AppError } from "@/core/errors.ts";
+import { installCommand } from "@/core/faq.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
+import { NEGOTIATION_CASES, TAGS } from "@tests/support/parsers.ts";
+import { CONTENT_URL, EN_FAQ, uiScenarios } from "@tests/support/ui.ts";
 
 function setLanguages(languages: readonly string[]): void {
   Object.defineProperty(navigator, "languages", { value: languages, configurable: true });
@@ -59,14 +59,14 @@ describe("UC-VITE-N1 e2e entry guards", () => {
     vi.resetModules();
     vi.stubEnv("VITE_CONTENT_URL", "");
     document.body.innerHTML = '<div id="app"></div>';
-    await import("../../src/index.ts");
+    await import("@/index.ts");
     expect(document.querySelectorAll("li")).toHaveLength(EN_FAQ.length);
   });
 
   it("UC-VITE-N1 the browser entry rejects without a mount point", async () => {
     vi.resetModules();
     document.body.innerHTML = "";
-    await expect(import("../../src/index.ts")).rejects.toThrow("missing #app mount point");
+    await expect(import("@/index.ts")).rejects.toThrow("missing #app mount point");
   });
 });
 

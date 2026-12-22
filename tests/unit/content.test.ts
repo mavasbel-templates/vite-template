@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { BundledContentSource } from "../../src/adapters/bundledContentSource.ts";
-import { FetchContentSource } from "../../src/adapters/fetchContentSource.ts";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.ts";
-import { parseFaq } from "../../src/core/content.ts";
+import { BundledContentSource } from "@/adapters/bundledContentSource.ts";
+import { FetchContentSource } from "@/adapters/fetchContentSource.ts";
+import { MemoryLocale } from "@/adapters/memoryLocale.ts";
+import { parseFaq } from "@/core/content.ts";
 
 describe("UC-VITE-CONTENT-01 content", () => {
   it("UC-VITE-CONTENT-01 parses a list of question/answer items, dropping extra fields", () => {

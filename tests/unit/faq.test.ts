@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterFaq, installCommand, nextExpanded } from "../../src/core/faq.ts";
+import { filterFaq, installCommand, nextExpanded } from "@/core/faq.ts";
 
 const items = [
   { question: "How do I start?", answer: "Run npm run dev." },

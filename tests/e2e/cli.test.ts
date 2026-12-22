@@ -3,12 +3,12 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AppError } from "../../src/core/errors.ts";
-import { composeSecrets, main, processIo } from "../../src/publicEnvComposition.ts";
-import type { Io } from "../../src/publicEnvCli.ts";
-import type { CliCase, CliResult } from "../support/cli.ts";
-import { cliScenarios } from "../support/cli.ts";
-import { ENV_FILE_CASES, VAULT_CASES } from "../support/parsers.ts";
+import { AppError } from "@/core/errors.ts";
+import { composeSecrets, main, processIo } from "@/publicEnvComposition.ts";
+import type { Io } from "@/publicEnvCli.ts";
+import type { CliCase, CliResult } from "@tests/support/cli.ts";
+import { cliScenarios } from "@tests/support/cli.ts";
+import { ENV_FILE_CASES, VAULT_CASES } from "@tests/support/parsers.ts";
 
 const CONTROLLED = ["SECRETS_BACKEND", "SECRETS_FILE", "SECRETS_ALLOWED_PATHS", "APP_LOCALE", "LC_ALL", "LANG"];
 

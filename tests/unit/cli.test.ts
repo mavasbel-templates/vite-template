@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import en from "../../locales/en.json" with { type: "json" };
-import es from "../../locales/es.json" with { type: "json" };
-import { DistDirectory } from "../../src/adapters/distDirectory.ts";
-import { EnvFileSecrets } from "../../src/adapters/envFileSecrets.ts";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.ts";
-import { VaultShapeSecrets } from "../../src/adapters/vaultShapeSecrets.ts";
-import { publicVariables } from "../../src/core/leaks.ts";
-import type { Io } from "../../src/publicEnvCli.ts";
-import { runCli, splitLanguage } from "../../src/publicEnvCli.ts";
-import type { CliCase, CliResult } from "../support/cli.ts";
-import { cliScenarios } from "../support/cli.ts";
+import en from "@/locales/en.json" with { type: "json" };
+import es from "@/locales/es.json" with { type: "json" };
+import { DistDirectory } from "@/adapters/distDirectory.ts";
+import { EnvFileSecrets } from "@/adapters/envFileSecrets.ts";
+import { MemoryLocale } from "@/adapters/memoryLocale.ts";
+import { VaultShapeSecrets } from "@/adapters/vaultShapeSecrets.ts";
+import { publicVariables } from "@/core/leaks.ts";
+import type { Io } from "@/publicEnvCli.ts";
+import { runCli, splitLanguage } from "@/publicEnvCli.ts";
+import type { CliCase, CliResult } from "@tests/support/cli.ts";
+import { cliScenarios } from "@tests/support/cli.ts";
 
 function runInMemory(scenario: CliCase, io?: Io): CliResult {
   const out: string[] = [];

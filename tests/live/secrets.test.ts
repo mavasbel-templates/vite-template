@@ -4,10 +4,10 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DistDirectory } from "../../src/adapters/distDirectory.ts";
-import { EnvFileSecrets } from "../../src/adapters/envFileSecrets.ts";
-import { VaultShapeSecrets } from "../../src/adapters/vaultShapeSecrets.ts";
-import { SECRETS_ENV, VAULT } from "../support/cli.ts";
+import { DistDirectory } from "@/adapters/distDirectory.ts";
+import { EnvFileSecrets } from "@/adapters/envFileSecrets.ts";
+import { VaultShapeSecrets } from "@/adapters/vaultShapeSecrets.ts";
+import { SECRETS_ENV, VAULT } from "@tests/support/cli.ts";
 
 const readText = (path: string): string => readFileSync(path, "utf8");
 const listFiles = (directory: string): string[] =>

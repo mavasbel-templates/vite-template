@@ -1,14 +1,14 @@
 import { inspect } from "node:util";
 import { describe, expect, it, vi } from "vitest";
-import { DistDirectory } from "../../src/adapters/distDirectory.ts";
-import { EnvFileSecrets } from "../../src/adapters/envFileSecrets.ts";
-import { VaultShapeSecrets } from "../../src/adapters/vaultShapeSecrets.ts";
-import { AppError, isRecord } from "../../src/core/errors.ts";
-import { parseEnvFile } from "../../src/core/envFile.ts";
-import { findLeaks, publicVariables } from "../../src/core/leaks.ts";
-import { Secret, mask } from "../../src/core/secret.ts";
-import { parseVaultShape, splitVaultName } from "../../src/core/vaultShape.ts";
-import { ENV_FILE_CASES, VAULT_CASES } from "../support/parsers.ts";
+import { DistDirectory } from "@/adapters/distDirectory.ts";
+import { EnvFileSecrets } from "@/adapters/envFileSecrets.ts";
+import { VaultShapeSecrets } from "@/adapters/vaultShapeSecrets.ts";
+import { AppError, isRecord } from "@/core/errors.ts";
+import { parseEnvFile } from "@/core/envFile.ts";
+import { findLeaks, publicVariables } from "@/core/leaks.ts";
+import { Secret, mask } from "@/core/secret.ts";
+import { parseVaultShape, splitVaultName } from "@/core/vaultShape.ts";
+import { ENV_FILE_CASES, VAULT_CASES } from "@tests/support/parsers.ts";
 
 const VALUE = "example-token-not-real";
 

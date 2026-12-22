@@ -14,6 +14,7 @@
     "skipLibCheck": true,
     "types": ["vite/client", "vitest/globals", "node"],
     "paths": {
+      "@tests/*": ["./tests/*"],
       "@/locales/*": ["./locales/*"],
       "@/*": ["./src/*"]
     }

@@ -19,6 +19,7 @@ const files = (dir) =>
     .map((name) => join(dir, name));
 
 const sources = [...files("src"), ...files("scripts")];
+const relativeCandidates = [...sources, ...files("tests")];
 const imports = new Map(
   sources.map((file) => {
     const text = readFileSync(join(ROOT, file), "utf8");
@@ -47,17 +48,24 @@ for (const [file, targets] of imports) {
       violations.push(`${file}: adapter imports ${target} (adapters may import core and ports only)`);
     }
   }
-  if (file.startsWith("src/")) {
-    const text = readFileSync(join(ROOT, file), "utf8");
-    const rawSpecs = [...text.matchAll(IMPORT)].map((match) => match[1] ?? match[2]);
-    if (rawSpecs.some((spec) => spec.startsWith("."))) {
-      violations.push(`${file}: relative import forbidden; use @/ aliases`);
-    }
-  }
   const text = readFileSync(join(ROOT, file), "utf8");
+  const rawSpecs = [...text.matchAll(IMPORT)].map((match) => match[1] ?? match[2]);
+  if (rawSpecs.some((spec) => spec.startsWith("."))) {
+    violations.push(`${file}: relative import forbidden; use @/ or @tests/ aliases`);
+  }
   for (const [reader, allowed] of Object.entries(ENV_READERS)) {
     if (text.includes(reader) && !allowed.includes(file)) {
       violations.push(`${file}: reads ${reader} (only ${allowed.join(", ")} may)`);
+    }
+  }
+}
+
+for (const file of relativeCandidates) {
+  if (!imports.has(file)) {
+    const text = readFileSync(join(ROOT, file), "utf8");
+    const rawSpecs = [...text.matchAll(IMPORT)].map((match) => match[1] ?? match[2]);
+    if (rawSpecs.some((spec) => spec.startsWith("."))) {
+      violations.push(`${file}: relative import forbidden; use @/ or @tests/ aliases`);
     }
   }
 }

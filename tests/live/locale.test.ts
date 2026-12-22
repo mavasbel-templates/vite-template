@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import en from "../../locales/en.json" with { type: "json" };
-import es from "../../locales/es.json" with { type: "json" };
-import { ImportedBundleLocale } from "../../src/adapters/importedBundleLocale.ts";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.ts";
+import en from "@/locales/en.json" with { type: "json" };
+import es from "@/locales/es.json" with { type: "json" };
+import { ImportedBundleLocale } from "@/adapters/importedBundleLocale.ts";
+import { MemoryLocale } from "@/adapters/memoryLocale.ts";
 
 const modules = import.meta.glob("../../locales/*.json", { eager: true, import: "default" });
 

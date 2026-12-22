@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import en from "../../locales/en.json" with { type: "json" };
-import es from "../../locales/es.json" with { type: "json" };
-import { ImportedBundleLocale } from "../../src/adapters/importedBundleLocale.ts";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.ts";
-import { AppError } from "../../src/core/errors.ts";
-import { interpolate, lookup, negotiate, normaliseTag, parseBundle } from "../../src/core/locale.ts";
-import type { LocalePort } from "../../src/ports/localePort.ts";
-import { NEGOTIATION_CASES, NORMALISATION_CASES, TAGS } from "../support/parsers.ts";
+import en from "@/locales/en.json" with { type: "json" };
+import es from "@/locales/es.json" with { type: "json" };
+import { ImportedBundleLocale } from "@/adapters/importedBundleLocale.ts";
+import { MemoryLocale } from "@/adapters/memoryLocale.ts";
+import { AppError } from "@/core/errors.ts";
+import { interpolate, lookup, negotiate, normaliseTag, parseBundle } from "@/core/locale.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
+import { NEGOTIATION_CASES, NORMALISATION_CASES, TAGS } from "@tests/support/parsers.ts";
 
 function caught(action: () => unknown): AppError {
   try {

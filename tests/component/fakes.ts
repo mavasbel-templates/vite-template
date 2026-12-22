@@ -1,14 +1,14 @@
 /** Fakes at the ports: plain objects implementing the port interfaces. */
 
-import type { ContentResult } from "../../src/core/content.ts";
-import { AppError } from "../../src/core/errors.ts";
-import type { Vars } from "../../src/core/errors.ts";
-import type { BuildFile } from "../../src/core/leaks.ts";
-import { Secret } from "../../src/core/secret.ts";
-import type { BuildOutputPort } from "../../src/ports/buildOutputPort.ts";
-import type { ContentSourcePort } from "../../src/ports/contentSourcePort.ts";
-import type { LocalePort } from "../../src/ports/localePort.ts";
-import type { SecretsPort } from "../../src/ports/secretsPort.ts";
+import type { ContentResult } from "@/core/content.ts";
+import { AppError } from "@/core/errors.ts";
+import type { Vars } from "@/core/errors.ts";
+import type { BuildFile } from "@/core/leaks.ts";
+import { Secret } from "@/core/secret.ts";
+import type { BuildOutputPort } from "@/ports/buildOutputPort.ts";
+import type { ContentSourcePort } from "@/ports/contentSourcePort.ts";
+import type { LocalePort } from "@/ports/localePort.ts";
+import type { SecretsPort } from "@/ports/secretsPort.ts";
 
 /** Translates to `tag:key(vars)` so tests see exactly which key was used. */
 export function fakeLocale(tags: readonly string[] = ["en", "es"]): LocalePort {

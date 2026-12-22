@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { runCli } from "../../src/publicEnvCli.ts";
-import { fakeBuild, fakeLocale, fakeSecrets } from "./fakes.ts";
+import { runCli } from "@/publicEnvCli.ts";
+import { fakeBuild, fakeLocale, fakeSecrets } from "@tests/component/fakes.ts";
 
 function run(argv: readonly string[], secrets: Record<string, string>, files = [{ path: "dist/a.js", text: "ok" }], variables = [{ name: "VITE_URL", value: "https://example.invalid" }]) {
   const out: string[] = [];

@@ -76,7 +76,7 @@ only; adapters import core and ports only (never each other); only the two
 composition roots read the environment; no Node-only (secrets) module is
 reachable from `src/index.ts`.
 
-Source imports use the `@/` alias (`@/…` → `src/…`, `@/locales/…` → `locales/…`); `npm run check:arch` rejects relative imports in `src/`. Node-side checker scripts load `scripts/alias-hooks.mjs`, which resolves the same alias at runtime.
+Source imports use the `@/` alias (`@/…` → `src/…`, `@/locales/…` → `locales/…`); `npm run check:arch` rejects relative imports in `src/`, `tests/` and `scripts/` (`@tests/` maps to `tests/`). Node-side checker scripts load `scripts/alias-hooks.mjs`, which resolves the same alias at runtime.
 
 ### Node-side secrets and build output
 

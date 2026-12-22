@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { FetchContentSource } from "../../src/adapters/fetchContentSource.ts";
+import { FetchContentSource } from "@/adapters/fetchContentSource.ts";
 
 let server: Server;
 let base = "";
